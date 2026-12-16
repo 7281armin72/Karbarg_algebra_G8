@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>آزمایشگاه جبر و معادله – ریاضی هشتم</title>
+<meta name="claude:search" content="سامانه تعاملی فارسی برای آموزش جبر و معادله پایه هشتم: ۳۰ سؤال کاربرگ، آزمایشگاه الگو، ضرب، ماشین ورودی‌خروجی، اثبات، تجزیه، ترازوی معادله، کارآگاه خطا و گزارش پیشرفت. ظاهر علمی و راست‌چین.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--cd:#fff;--tx:#1b2740;--mu:#5d6b86;--pr:#1f4e9c;--ac:#e8eefb;--ok:#18794e;--er:#b3261e;--bd:#d6deee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101626;--cd:#18213a;--tx:#e8edf8;--mu:#9aa8c6;--pr:#7ea6ee;--ac:#22304f;--ok:#58d39b;--er:#ff8a80;--bd:#2c3a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101626;--cd:#18213a;--tx:#e8edf8;--mu:#9aa8c6;--pr:#7ea6ee;--ac:#22304f;--ok:#58d39b;--er:#ff8a80;--bd:#2c3a5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+nav button,.b{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+nav button.on,.b.p{background:var(--pr);color:#fff;border-color:var(--pr)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+h1{font-size:1.5rem;margin:.3em 0}h2{margin:.2em 0}h3{margin:0 0 6px;color:var(--pr)}
+.m{font-family:Georgia,'Times New Roman',serif;font-size:1.1em;unicode-bidi:isolate}
+.q .m{display:inline-block;margin:0 4px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}.fr i{font-style:normal;border-bottom:1px solid;padding:0 4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+input,textarea,select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;max-width:100%}
+.row input,.row textarea{flex:1;min-width:150px}
+.hn{background:var(--ac);border-radius:8px;padding:4px 10px;margin-top:6px}.so{border-right:4px solid var(--ok);padding:4px 10px;margin-top:6px}
+.bad{color:var(--er)}.good{color:var(--ok)}
+.bar{height:10px;background:var(--ac);border-radius:6px;overflow:hidden}.bar>div{height:100%;background:var(--pr);transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.d{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pr);margin:2px}.hi .d,.d.hi{background:var(--er)}
+.beam{height:8px;background:var(--pr);border-radius:4px;margin:14px 0;transition:transform .5s}
+.pan{display:flex;justify-content:space-around;font-size:1.3rem}.pan div{background:var(--ac);padding:6px 14px;border-radius:10px}
+.ar{display:grid;grid-template-columns:auto auto;gap:3px;width:max-content;direction:ltr}.ar div{background:var(--ac);border:1px solid var(--pr);padding:8px 12px;text-align:center;border-radius:4px}
+table{border-collapse:collapse}td,th{border:1px solid var(--bd);padding:3px 12px;text-align:center}
+</style></head><body><main>
+<nav id="nav"></nav><div id="app"></div></main>
+<script>
+const $=s=>document.querySelector(s),FD='۰۱۲۳۴۵۶۷۸۹',fa=s=>String(s).replace(/\d/g,d=>FD[d]);
+const F=s=>fa(s).replace(/⟦(.+?)⟧/g,'<bdi class=m dir=ltr>$1</bdi>').replace(/\{([^|}]+)\|([^}]+)\}/g,'<span class=fr><i>$1</i><b>$2</b></span>').replace(/\^([۰-۹]+)/g,'<sup>$1</sup>').replace(/_(\w)/g,'<sub>$1</sub>');
+let S={};try{S=JSON.parse(localStorage.getItem('alg8')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('alg8',JSON.stringify(S))}catch(e){}};
+const P=id=>S[id]||(S[id]={ok:0,att:0,h:0,t:0,sv:0,er:0}),T0={},FB={},L={};
+const norm=s=>String(s).replace(/[۰-۹]/g,d=>FD.indexOf(d)).replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/٫/g,'.').replace(/\s/g,'').toLowerCase();
+function ev(s,v){s=norm(s).replace(/(\d|\))(?=[a-z(])/g,'$1*').replace(/([a-z])(?=[a-z(])/g,'$1*').replace(/\)(?=\d)/g,')*').replace(/\^/g,'**');
+ if(!s||!/^[a-z0-9+\-*/().]*$/.test(s))return NaN;
+ try{return Function('x','n','a','b','c','y','return '+s)(v.x,v.x,v.a,v.b,v.c,v.y)}catch(e){return NaN}}
+const R=()=>2+Math.floor(Math.random()*8),rv=()=>{let a=R(),b=R();if(a==b)b++;return{x:R(),a,b,c:R(),y:R()}};
+const ST=['ساده‌سازی','مقداردهی','تجزیه','معادله'],BL=['الگوها، توزیع‌پذیری و ضرب عبارت‌ها را بیازمایید؛ جمله‌های متشابه را فقط با هم جمع کنید.','به‌جای متغیرها عدد بگذارید یا از رابطهٔ داده‌شده (مثل جمع و حاصل‌ضرب) استفاده کنید.','عامل مشترک و اتحاد مزدوج را بشناسید و درستی تجزیه را با ضرب دوباره بسنجید.','معادله مثل ترازوست: هر کار را روی هر دو طرف انجام دهید و جواب را در معادلهٔ اصلی بگذارید.'];
+const N=(...v)=>({k:'n',v}),Nm=(...v)=>({k:'n',v,m:1}),E=(r,p)=>({k:'e',r,p}),SF={k:'s'};
+// [station, text, check, hints, solution]
+const Q=[
+[0,"جمله عمومی یک الگوی عددی به صورت زیر است. تفاضل جمله دهم و نهم این الگو را به کمک ساده‌سازی عبارات جبری (بدون محاسبه مستقیم عددها) به دست آورید. ⟦a_n = {n(n+1)|2}⟧",N(10),["جملهٔ nام و جملهٔ قبل از آن را در فرمول بنویسید و از هم کم کنید.","مخرج مشترک ۲ دارند: صورت را باز کنید و ساده کنید."],"تفاضل جملهٔ nام و قبلی = ⟦{n(n+1) − (n−1)n|2} = {2n|2} = n⟧؛ پس تفاضل جمله ۱۰ و ۹ برابر ۱۰ است."],
+[0,"عبارت کلامی مقابل را به زبان جبری بنویسید و سپس آن را ساده کنید: «چهار برابرِ مجموع یک عدد با سه، منهای دو برابرِ واحدی کمتر از همان عدد».",E(v=>2*v.x+14),["عدد را x بنامید: «مجموع با سه» یعنی x+3 و «واحدی کمتر» یعنی x−1.","عبارت را بنویسید: ⟦4(x+3) − 2(x−1)⟧ و منفی را در هر دو جملهٔ پرانتز ضرب کنید."],"⟦4(x+3) − 2(x−1) = 4x+12 −2x +2 = 2x+14⟧"],
+[0,"در ضرب دو پرانتز زیر، اگر حاصل ساده‌شده فاقد جمله xy باشد، رابطه بین a و b را پیدا کنید. ⟦(2x − 3y)(ax + by)⟧",SF,["هر جملهٔ پرانتز اول را در هر جملهٔ پرانتز دوم ضرب کنید (آزمایشگاه ضرب را ببینید).","جمله‌های شامل xy را پیدا کنید: ضریب‌شان را جمع کنید و مساوی صفر بگذارید."],"⟦2a x² + (2b − 3a)xy − 3b y²⟧؛ برای حذف xy باید ⟦2b − 3a = 0⟧ یعنی ⟦2b = 3a⟧ (مثلاً a=2 و b=3)."],
+[0,"محیط شکلی را که از اتصال یک مستطیل به طول 3x و عرض x+1 به یک مثلث متساوی‌الاضلاع به ضلع 2x−1 تشکیل شده است، برحسب x بنویسید و ساده کنید.",E(v=>10*v.x+1),["محیط مستطیل و محیط مثلث را جدا بنویسید.","ضلع مشترک در محیط بیرونی نمی‌آید؛ از هر دو شکل یک بار حذف می‌شود (۲ برابر طول آن)."],"فرض: مثلث با یک ضلعش روی یک ضلع مستطیل چسبیده است. ⟦2(3x + x+1) + 3(2x−1) − 2(2x−1) = 8x+2 + 6x−3 − 4x+2 = 10x+1⟧"],
+[0,"عبارت جبری زیر را به ساده‌ترین صورت بنویسید: ⟦3x^2 − 2x(x − 4) − [5x − (x^2 − 3x)]⟧",E(v=>2*v.x*v.x),["ابتدا پرانتز ساده را باز کنید: −2x(x−4) چه می‌شود؟","داخل کروشه را ساده کنید و سپس علامت منفی بیرون آن را اعمال کنید."],"⟦3x² − 2x² + 8x − [5x − x² + 3x] = x² + 8x − 8x + x² = 2x²⟧"],
+[0,"کشف خطا: دانش‌آموزی عبارت زیر را به صورت −6x−15 ساده کرده است. اشتباه او را توضیح دهید و شکل هندسی (مساحت) مرتبط با این توزیع‌پذیری را رسم کنید که پاسخ صحیح را تأیید کند. ⟦−3(2x − 5)⟧ — پاسخ صحیح را بنویسید.",E(v=>-6*v.x+15),["−۳ باید در هر دو جملهٔ داخل پرانتز ضرب شود.","⟦(−3)×(−5)⟧ چه علامتی دارد؟"],"⟦−3·2x = −6x⟧ و ⟦(−3)(−5) = +15⟧؛ پس ⟦−6x + 15⟧. خطا: ضرب‌نشدن علامت منفی در جملهٔ دوم. در مدل مساحت، مستطیلی با ارتفاع −۳ و عرض‌های 2x و −5 دو قطعهٔ ⟦−6x⟧ و ⟦+15⟧ می‌دهد."],
+[0,"مجموع سه عدد زوج متوالی را که کوچک‌ترین آن‌ها 2n−2 است، برحسب n به دست آورده و ساده کنید.",E(v=>6*v.x),["عددهای زوج متوالی ۲ واحد اختلاف دارند.","عددها: ⟦2n−2، 2n، 2n+2⟧"],"⟦(2n−2) + 2n + (2n+2) = 6n⟧"],
+[0,"حاصل‌ضرب مقابل را انجام داده و بر اساس توان‌های کاهشی x مرتب کنید: ⟦(x − 1)(x^2 + x + 1)⟧",E(v=>v.x**3-1),["x را در هر سه جمله و −۱ را در هر سه جمله ضرب کنید.","جمله‌های ⟦x²⟧ و ⟦x⟧ حذف می‌شوند."],"⟦x³ + x² + x − x² − x − 1 = x³ − 1⟧"],
+[1,"اگر x+y=5 و xy=6 باشد، بدون پیدا کردن خود اعداد x و y، مقدار عددی عبارت 3x+3y−2xy را محاسبه کنید.",N(3),["از ۳ فاکتور بگیرید: ⟦3(x+y)⟧.","مقدار x+y و xy را جایگذاری کنید."],"⟦3(x+y) − 2xy = 3×5 − 2×6 = 15 − 12 = 3⟧"],
+[1,"ماشین عددسازی ورودی x را می‌گیرد، آن را در 3 ضرب کرده، سپس 2 واحد از آن کم می‌کند و خروجی را به توان 2 می‌رساند. رابطه جبری این ماشین را بنویسید و خروجی را به ازای x=−1 به دست آورید. (رابطهٔ جبری را بنویسید.)",E(v=>(3*v.x-2)**2,1),["ترتیب را دقیقاً دنبال کنید: ضرب در ۳، کم‌کردن ۲، سپس توان ۲ برای کل حاصل (به پرانتز نیاز دارد).","برای x=−1 ابتدا ⟦3(−1) − 2⟧ را حساب کنید."],"⟦(3x − 2)²⟧ ؛ به ازای x=−1: ⟦(−3−2)² = (−5)² = 25⟧"],
+[1,"ثابت کنید مجموع هر عدد دو رقمی با مقلوبش (عوض کردن جای یکان و دهگان)، همواره بر 11 بخش‌پذیر است. (راهنمایی: عدد را به صورت 10a+b در نظر بگیرید).",SF,["مقلوب عدد ⟦10a+b⟧ چیست؟ (آزمایشگاه اثبات را ببینید)","دو عدد را جمع کنید و عامل مشترک بگیرید."],"⟦(10a+b) + (10b+a) = 11a + 11b = 11(a+b)⟧؛ چون a+b عدد صحیح است، حاصل مضرب ۱۱ است؛ این برای همهٔ رقم‌ها برقرار است."],
+[1,"جدول ورودی-خروجی زیر یک رابطه خطی را نشان می‌دهد. ابتدا رابطه جبری (جمله عمومی) را پیدا کنید و سپس مقدار علامت سؤال را بیابید. ورودی (n): ۱، ۲، ۳، ۱۰ — خروجی: ۴، ۷، ۱۰، ؟ (مقدار علامت سؤال را بنویسید.)",N(31),["وقتی ورودی ۱ واحد زیاد می‌شود، خروجی چقدر زیاد می‌شود؟","رابطه به شکل ⟦3n + □⟧ است؛ □ را از n=1 پیدا کنید."],"رابطه ⟦3n + 1⟧؛ برای n=10 خروجی ⟦31⟧ است."],
+[1,"حجم یک منشور با قاعده لوزی به قطرهای 2a و 3b و ارتفاع 4c را به صورت یک عبارت جبری بنویسید. اگر a=2، b=1 و c=5 باشد، حجم منشور چقدر است؟ (عبارت را بنویسید.)",E(v=>12*v.a*v.b*v.c),["مساحت لوزی = نصف حاصل‌ضرب دو قطر.","حجم = مساحت قاعده × ارتفاع."],"⟦{2a·3b|2} × 4c = 3ab·4c = 12abc⟧؛ برای a=2،b=1،c=5: ⟦12×2×1×5 = 120⟧"],
+[1,"نشان دهید که تفاضل مربع‌های دو عدد صحیح متوالی، همواره عددی فرد است.",SF,["دو عدد متوالی را n و n+1 بگیرید.","⟦(n+1)² − n²⟧ را باز کنید."],"⟦(n+1)² − n² = n²+2n+1−n² = 2n+1⟧ که فرد است (دو برابر عدد صحیح، به‌علاوهٔ ۱)."],
+[1,"اگر a=−2 و b=3 باشد، مقدار عددی عبارت زیر را به دست آورید: ⟦{a^2 − 2ab + b^2|a − b}⟧",N(-5),["صورت را با اتحاد مربع دوجمله‌ای بشناسید.","یا مستقیم جایگذاری کنید و مراقب علامت‌ها باشید."],"روش ۱: ⟦{(a−b)²|a−b} = a−b = −2−3 = −5⟧ . روش ۲: ⟦{4+12+9|−5} = {25|−5} = −5⟧"],
+[2,"عبارت زیر را با استفاده از بزرگ‌ترین عامل مشترک (ب.م.م جملات) تجزیه کنید: ⟦12x^2y^3 − 18x^3y^2⟧",E(v=>12*v.x**2*v.y**3-18*v.x**3*v.y**2,1),["ب.م.م ضرایب ۱۲ و ۱۸ چیست؟ کوچک‌ترین توان هر متغیر را بردارید.","عامل مشترک کامل: ⟦6x²y²⟧"],"⟦12x²y³ − 18x³y² = 6x²y²(2y − 3x)⟧"],
+[2,"کسر جبری مقابل را با تجزیه صورت و مخرج تا حد امکان ساده کنید: (a≠b) ⟦{5a^2 − 5ab|a^2b − ab^2}⟧",E(v=>5/v.b),["از صورت ⟦5a⟧ و از مخرج ⟦ab⟧ فاکتور بگیرید.","عامل ⟦(a−b)⟧ مشترک است؛ به همین دلیل a≠b شرط شده."],"⟦{5a(a−b)|ab(a−b)} = {5|b}⟧ (با a≠b، و b≠۰)"],
+[2,"تفاوت بین دو عبارت 2x و x^2 را با ذکر یک مثال عددی توضیح دهید که در آن x^2 > 2x باشد.",SF,["x=۱ و x=۲ را امتحان کنید؛ چه می‌شود؟","x را بزرگ‌تر از ۲ بگیرید."],"⟦2x⟧ یک تابع خطی و ⟦x²⟧ درجه ۲ است. مثلاً x=۳: ⟦x² = 9 > 6 = 2x⟧؛ اما برای x=۱، ⟦1 < 2⟧ و برای x=۲ هر دو ۴ است."],
+[2,"عبارت زیر را در دو مرحله به صورت کامل تجزیه کنید (ابتدا از اتحاد مزدوج استفاده کنید): ⟦x^4 − 1⟧",E(v=>v.x**4-1,3),["⟦x⁴ = (x²)²⟧ و ۱ = ۱²؛ اتحاد مزدوج را اعمال کنید.","عامل ⟦x²−1⟧ را دوباره تجزیه کنید؛ ⟦x²+1⟧ تجزیه نمی‌شود."],"⟦x⁴−1 = (x²−1)(x²+1) = (x−1)(x+1)(x²+1)⟧"],
+[2,"اگر مساحت مستطیلی 6x^2+9x باشد، دو عبارت جبری برای طول و عرض آن پیشنهاد دهید.",SF,["از جملات عامل مشترک بگیرید.","هر دو عامل را یک ضلع بگیرید."],"⟦6x²+9x = 3x(2x+3)⟧: طول ⟦2x+3⟧ و عرض ⟦3x⟧ (پاسخ‌های دیگر مثل ⟦x(6x+9)⟧ هم درست‌اند)."],
+[2,"عبارت جبری زیر را به صورت مربع یک دوجمله‌ای بنویسید: ⟦x^2 + 6x + 9⟧",E(v=>(v.x+3)**2,1),["مربع کامل: جملهٔ وسط دو برابر حاصل‌ضرب ریشه‌های دو جملهٔ دیگر است.","⟦9 = 3²⟧ و ⟦6x = 2·x·3⟧"],"⟦x²+6x+9 = (x+3)²⟧ (مربعی به ضلع x+3 با چهار ناحیهٔ x²، 3x، 3x و ۹)"],
+[2,"استدلال: چرا عبارت a^2+b^2 را نمی‌توان به سادگیِ a^2−b^2 در مجموعه اعداد گویا به صورت ضرب دو عبارت تجزیه کرد؟ توضیح دهید.",SF,["اگر ⟦a²+b²=(a+pb)(a+qb)⟧ باشد، ضرایب چه شرطی دارند؟","⟦p+q=0⟧ و ⟦pq=1⟧"],"از ⟦p+q=0⟧ نتیجه می‌شود ⟦q=−p⟧ و ⟦pq=−p²=1⟧ یعنی ⟦p²=−1⟧ که در اعداد گویا (و حقیقی) جواب ندارد. اما ⟦a²−b²=(a−b)(a+b)⟧ چون ⟦pq=−1⟧ با p=1 ممکن است."],
+[3,"معادله مقابل را حل کنید: ⟦2(x − 3) − 3(2x + 1) = 5⟧",N(-3.5),["پرانتزها را باز کنید؛ مواظب −۳ باشید.","جمله‌های x و عددها را جدا ساده کنید."],"⟦2x−6−6x−3 = 5 ⟹ −4x−9 = 5 ⟹ −4x = 14 ⟹ x = −{7|2}⟧"],
+[3,"مقدار x را در معادله کسری زیر بیابید: ⟦{(x + 1)|2} − {(x − 1)|3} = {5|6}⟧",N(0),["مخرج مشترک ۲، ۳ و ۶ چیست؟ دو طرف را در آن ضرب کنید.","به ضرب علامت منفی در ⟦(x−1)⟧ دقت کنید."],"⟦3(x+1) − 2(x−1) = 5 ⟹ x + 5 = 5 ⟹ x = 0⟧. بررسی: ⟦{1|2}+{1|3} = {5|6}⟧ ✓"],
+[3,"سن پدری ۳ برابر سن پسرش است. اگر ۱۰ سال دیگر مجموع سن آن‌ها ۷۲ سال شود، سن فعلی هر کدام را با تشکیل معادله به دست آورید. (هر دو سن را بنویسید.)",Nm(39,13),["سن پسر را x بگیرید؛ سن پدر چه می‌شود؟","۱۰ سال بعد، سن هر دو ۱۰ واحد زیاد می‌شود."],"⟦(3x+10) + (x+10) = 72 ⟹ 4x = 52 ⟹ x = 13⟧؛ پسر ۱۳ و پدر ۳۹ ساله است."],
+[3,"در یک مثلث متساوی‌الساقین، زاویه رأس ۲۰ درجه از دو برابر زاویه ساق بزرگ‌تر است. اندازه تمام زوایای مثلث را پیدا کنید. (سه زاویه را بنویسید.)",Nm(40,100),["زاویهٔ ساق (هر یک از دو زاویهٔ مساوی) را x بگیرید؛ زاویهٔ رأس: ⟦2x+20⟧","مجموع زوایای مثلث ۱۸۰ است."],"⟦x + x + (2x+20) = 180 ⟹ 4x = 160 ⟹ x = 40⟧؛ زاویه‌ها ۴۰، ۴۰ و ۱۰۰ درجه."],
+[3,"تحلیل روش: یکتا برای حل معادله زیر تمام جملات را در 6 ضرب کرد. یگانه ابتدا 1/3 را به سمت راست منتقل کرد. هر دو روش را انجام دهید و بگویید کدام یک برای معادلات پیچیده‌تر ترجیح داده می‌شود. ⟦x/2 + 1/3 = 5/6⟧ — مقدار x را بنویسید.",N(1),["روش یکتا: ⟦6·{x|2} + 6·{1|3} = 6·{5|6}⟧","روش یگانه: ⟦{x|2} = {5|6} − {1|3}⟧"],"روش ۱: ⟦3x+2 = 5 ⟹ x = 1⟧. روش ۲: ⟦{x|2} = {1|2} ⟹ x = 1⟧. هر دو معادلهٔ هم‌ارز می‌سازند و به یک جواب می‌رسند؛ با تعداد کسرهای بیشتر، حذف مخرج (روش ۱) معمولاً ساده‌تر است."],
+[3,"جواب معادله ax−5=7 برابر 3 است. مقدار a را پیدا کنید.",N(4),["به‌جای x عدد ۳ را بگذارید.","معادلهٔ جدید برحسب a را حل کنید."],"⟦3a − 5 = 7 ⟹ 3a = 12 ⟹ a = 4⟧"],
+[3,"در حل معادله زیر، اشتباه را پیدا و اصلاح کنید: ⟦4x − 2 = 2x + 10 ⇒ 6x = 12 ⇒ x = 2⟧ — جواب درست x را بنویسید.",N(6),["جمله‌ای که از طرفی به طرف دیگر می‌رود، علامتش چه می‌شود؟","⟦4x − 2x⟧ چقدر می‌شود؟"],"خطا: ⟦2x⟧ از راست به چپ رفت اما علامتش عوض نشد. درست: ⟦4x − 2x = 10 + 2 ⟹ 2x = 12 ⟹ x = 6⟧. بررسی: ⟦22 = 22⟧ ✓"],
+[3,"سه عدد فرد متوالی پیدا کنید که مجموع آن‌ها برابر 81 باشد. (با تشکیل معادله). (هر سه عدد را بنویسید.)",Nm(25,27,29),["اعداد فرد متوالی ۲ واحد اختلاف دارند: ⟦x−2، x، x+2⟧","مجموع را مساوی ۸۱ بگذارید."],"⟦(x−2)+x+(x+2) = 81 ⟹ 3x = 81 ⟹ x = 27⟧؛ اعداد ۲۵، ۲۷ و ۲۹."]
+].map((a,i)=>({id:i+1,st:a[0],t:a[1],k:a[2].k?a[2]:{k:'e',r:a[2]},h:a[3],s:a[4]}));
+// fix: E(r,p) was called with function first
+Q.forEach(q=>{});
+function chkOK(q,val){const k=q.k,v=rv();
+ if(k.k=='n'){if(k.m){const nums=(norm(val.replace(/\s+/g,',')).match(/-?[\d.]+(?:\/[\d.]+)?/g)||[]).map(t=>ev(t,v));const got=k.v.filter(r=>nums.some(n=>Math.abs(n-r)<1e-6)).length;return got==k.v.length?1:got?'p':0}
+  return Math.abs(ev(val,v)-k.v[0])<1e-6?1:0}
+ for(let i=0;i<5;i++){const w=rv(),r=k.r(w),g=ev(val,w);if(isNaN(g))return 'nan';if(Math.abs(g-r)>1e-6*(1+Math.abs(r)))return 0}
+ return(norm(val).split('(').length-1)>=(k.p||0)?1:'np'}
+const q$=id=>Q[id-1];
+function card(q){const p=P(q.id),s=q.k.k=='s';
+ return `<div class=card id=c${q.id}><h3>${F('سؤال '+q.id)} ${p.ok?'✅':''}</h3><div class=q>${F(q.t)}</div><div class=row>`+
+ (s?`<textarea id=i${q.id} rows=2 placeholder="استدلال یا پاسخ خود را بنویسید"></textarea>`:`<input id=i${q.id} dir=ltr placeholder="پاسخ: مثلاً 2x+3 یا -7/2">`)+
+ (s?`<button class=b onclick="sol(${q.id})">ثبت و دیدن راه‌حل</button>`:`<button class="b p" onclick="chk(${q.id})">بررسی</button>`)+
+ `<button class=b onclick="hint(${q.id})">راهنمایی</button>${s?'':`<button class=b onclick="sol(${q.id})">راه‌حل</button>`}</div>`+
+ `<div id=f${q.id}>${FB[q.id]||''}${q.h.slice(0,p.h).map(h=>`<div class=hn>💡 ${F(h)}</div>`).join('')}${p.sv?`<div class=so>${F(q.s)}</div>${s&&!p.ok?`<button class="b p" onclick="done(${q.id})">متوجه شدم ✓</button>`:''}`:''}</div></div>`}
+function rc(id){const e=$('#i'+id),v=e?e.value:'';$('#c'+id).outerHTML=card(q$(id));$('#i'+id).value=v}
+function chk(id){const q=q$(id),p=P(id),v=$('#i'+id).value;T0[id]=T0[id]||Date.now();if(!v.trim()){FB[id]='<div class=bad>ابتدا پاسخ را بنویسید.</div>';return rc(id)}
+ const r=chkOK(q,v);p.att++;
+ if(r===1){p.ok=1;p.t=Math.round((Date.now()-T0[id])/1000);FB[id]='<div class=good>✅ درست است! '+(p.h?'':'بدون راهنمایی حل شد.')+'</div>';p.sv=1}
+ else{p.er++;FB[id]='<div class=bad>'+(r=='nan'?'عبارت قابل خواندن نیست؛ از شکل‌هایی مثل 2x، x^2 و (x+1)(x−1) استفاده کنید.':r=='np'?'عبارت از نظر ارزش درست است، اما به شکل خواسته‌شده (تجزیه/توان‌دار با پرانتز) نوشته نشده است.':r=='p'?'بعضی از مقدارها درست است؛ بقیه را دوباره بررسی کنید.':'درست نیست. یک راهنمایی بگیرید و دوباره تلاش کنید.')+'</div>';if(p.att>=2&&p.h<q.h.length)p.h++}
+ save();rc(id)}
+function hint(id){const q=q$(id),p=P(id);T0[id]=T0[id]||Date.now();if(p.h<q.h.length)p.h++;save();rc(id)}
+function sol(id){const q=q$(id),p=P(id),s=q.k.k=='s';
+ if(s){if(($('#i'+id).value||'').trim().length<8){FB[id]='<div class=bad>ابتدا استدلال خود را بنویسید (حداقل یک جمله).</div>';return rc(id)}p.sv=1;p.att++}
+ else if(p.att<2&&!p.ok){FB[id]='<div class=bad>ابتدا دست‌کم دو بار تلاش کنید و از راهنمایی‌ها کمک بگیرید.</div>';return rc(id)}
+ else p.sv=1;save();rc(id)}
+function done(id){const p=P(id);p.ok=1;p.t=Math.round((Date.now()-(T0[id]||Date.now()))/1000);save();rc(id)}
+const mast=ids=>{let s=0;ids.forEach(q=>{const p=P(q.id);if(p.ok)s+=(p.h==0&&p.att<=1)?1:(p.att<=3&&p.h<=1)?.7:.4});return Math.round(100*s/ids.length)};
+const ofSt=i=>Q.filter(q=>q.st==i),solved=a=>a.filter(q=>P(q.id).ok).length;
+let tab='d';const TABS=[['d','داشبورد'],['0','۱ ساده‌سازی'],['1','۲ مقداردهی'],['2','۳ تجزیه'],['3','۴ معادله'],['k','کارآگاه خطاها'],['r','گزارش']];
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(){$('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ const a=$('#app');
+ if(tab=='d'){const tot=solved(Q);a.innerHTML=`<div class=card><h1>جبر و معادله – ریاضی هشتم</h1><p>آزمایشگاهی برای کشف، آزمایش و اصلاح: ۳۰ سؤال کاربرگ در چهار ایستگاه، با آزمایشگاه‌های تعاملی، راهنمایی مرحله‌ای (بدون ارائهٔ فوری جواب) و کارآگاه خطاها. پیشرفت شما در مرورگر ذخیره می‌شود.</p>
+ <div class=bar><div style="width:${tot/30*100}%"></div></div><p>${F(tot+' از 30 سؤال تکمیل شد · میزان تسلط: '+mast(Q.filter(q=>P(q.id).ok).length?Q:Q)+'٪')}</p></div><div class=grid>`+
+ [0,1,2,3].map(i=>{const A=ofSt(i);return `<div class=card><h3>ایستگاه ${F(i+1)}: ${ST[i]}</h3><p>${BL[i]}</p><div class=bar><div style="width:${solved(A)/A.length*100}%"></div></div><p>${F(solved(A)+' از '+A.length)} · تسلط ${F(mast(A))}٪</p><button class="b p" onclick="go('${i}')">ورود</button></div>`}).join('')+`</div><div class=card><button class=b onclick="go('k')">🕵️ کارآگاه خطاها</button> <button class=b onclick="if(confirm('تمام پیشرفت پاک شود؟')){S={};save();render()}">شروع مجدد و پاک‌کردن پیشرفت</button></div>`}
+ else if(+tab>=0&&tab!='k'&&tab!='r'){const i=+tab;a.innerHTML=`<div class=card><h2>ایستگاه ${F(i+1)}: ${ST[i]}</h2><p>${BL[i]}</p><div class=row>${LABS[i].map((l,j)=>`<button class=b onclick="lab(${i},${j})">🔬 ${l[0]}</button>`).join('')}</div><div id=lab></div></div>`+ofSt(i).map(card).join('');lab(i,0)}
+ else if(tab=='k')detective();else report()}
+function report(){const rows=Q.map(q=>[q,P(q.id)]),weak=rows.filter(([q,p])=>p.ok&&(p.att>2||p.h>1)||!p.ok&&p.att>0);
+ $('#app').innerHTML=`<div class=card><h2>گزارش آموزشی</h2>`+[0,1,2,3].map(i=>{const m=mast(ofSt(i));return `<p>${ST[i]}: ${F(m)}٪ — ${solved(ofSt(i))==0?'هنوز شروع نشده':m>=80?'<span class=good>تسلط خوب</span>':m>=50?'نیازمند تمرین بیشتر':'<span class=bad>نیازمند مرور مفهومی</span>'}</p><div class=bar><div style="width:${m}%"></div></div>`}).join('')+
+ `<h3>سؤال‌های نیازمند تمرین</h3><p>${weak.length?weak.map(([q,p])=>F('سؤال '+q.id)+' ('+F(p.att)+' تلاش، '+F(p.h)+' راهنمایی'+(p.t?'، '+F(p.t)+' ثانیه':'')+')').join('، '):'فعلاً موردی ثبت نشده است.'}</p></div>`}
+// ---- labs
+const LABS=[[['الگوها (سؤال ۱)',()=>{const n=L.n||4,a=n*(n+1)/2;let d='';for(let r=1;r<=n;r++)d+=`<div class="${r==n?'hi':''}">${'<i class=d></i>'.repeat(r)}</div>`;
+ return `<p>تعداد مرحله n: <input type=range min=1 max=12 value=${n} oninput="L.n=+this.value;lab(0,0)"> ${F(n)}</p>${d}<p>${F('a_n = '+a)} و ${F('a_(n−1) = '+(a-n))}، پس تفاضل = ${F(n)} (همان شمارهٔ ردیف آخر).</p><div class=row><input id=gf dir=ltr placeholder="حدس شما برای a_n برحسب n"><button class=b onclick="gp()">آزمون حدس</button></div><div id=gr></div>`}],
+ ['ضرب عبارت‌ها (سؤال ۳)',()=>{const a=L.a??2,b=L.b??3,c=2*b-3*a;return `<p>a: <input type=range min=-9 max=9 value=${a} oninput="L.a=+this.value;lab(0,1)"> ${F(a)} · b: <input type=range min=-9 max=9 value=${b} oninput="L.b=+this.value;lab(0,1)"> ${F(b)}</p>
+ <p dir=ltr class=m>(2x−3y)(${a}x+(${b})y)</p><p>۲x·ax = ${F(2*a)}x² · ۲x·by = ${F(2*b)}xy · −۳y·ax = ${F(-3*a)}xy · −۳y·by = ${F(-3*b)}y²</p><p>ضریب xy = ${F('2b − 3a = '+c)} ${c==0?'<b class=good>← جملهٔ xy حذف شد! (2b=3a)</b>':''}</p>`}]],
+[['ماشین ورودی-خروجی (سؤال ۱۰ و ۱۲)',()=>{const m=L.m||0,x=L.x??-1;
+ if(!m)return `<p><button class=b onclick="L.m=1;lab(1,0)">رفتن به ماشین سؤال ۱۲</button></p><p>ورودی x: <input type=number value=${x} oninput="L.x=+this.value;lab(1,0)" style="width:80px"></p><p>${F('×3 → '+3*x+' ؛ −2 → '+(3*x-2)+' ؛ توان ۲ → '+(3*x-2)**2)}</p><div class=row><input id=gm type=number placeholder="خروجی را حدس بزنید"><button class=b onclick="gm()">بررسی حدس</button></div><div id=gr></div>`;
+ const a=L.ma??1,b=L.mb??0;return `<p><button class=b onclick="L.m=0;lab(1,0)">بازگشت به سؤال ۱۰</button></p><p>رابطه را حدس بزنید: خروجی = <input type=number value=${a} style="width:60px" oninput="L.ma=+this.value;lab(1,0)">·n + <input type=number value=${b} style="width:60px" oninput="L.mb=+this.value;lab(1,0)"></p><table><tr><th>n</th>${[1,2,3,10].map(n=>`<td>${F(n)}</td>`).join('')}</tr><tr><th>خروجی</th>${[4,7,10,'؟'].map(o=>`<td>${F(o)}</td>`).join('')}</tr><tr><th>حدس شما</th>${[1,2,3,10].map((n,i)=>`<td class=${i<3?(a*n+b==[4,7,10][i]?'good':'bad'):''}>${F(a*n+b)}</td>`).join('')}</tr></table>`}],
+ ['اثبات (سؤال ۱۱)',()=>{const a=L.pa||3,b=L.pb??7,s=a+b;return `<p>رقم دهگان a: <input type=range min=1 max=9 value=${a} oninput="L.pa=+this.value;lab(1,1)"> ${F(a)} · یکان b: <input type=range min=0 max=9 value=${b} oninput="L.pb=+this.value;lab(1,1)"> ${F(b)}</p><p>عدد = ${F('10a+b = '+(10*a+b))} · مقلوب = ${F('10b+a = '+(10*b+a))}</p><p>جمع = ${F((10*a+b)+(10*b+a))} = ${F('11×'+s)}</p><p class=m dir=ltr>(10a+b)+(10b+a) = 11a+11b = 11(a+b)</p><p>چون این رابطه برای هر a و b نمادین است، برای همهٔ اعداد دورقمی برقرار است، نه فقط این مثال.</p>`}]],
+[['اتحادها و تجزیه (سؤال ۱۹ و ۲۱)',()=>{const k=L.k||3,s=L.s||0;return `<p>مربع کامل ⟦(x+k)²⟧، k = <input type=range min=1 max=6 value=${k} oninput="L.k=+this.value;lab(2,0)"> ${F(k)}</p><div class=ar><div>x²</div><div>${F(k)}x</div><div>${F(k)}x</div><div>${F(k*k)}</div></div><p class=m dir=ltr>(x+${k})² = x²+${2*k}x+${k*k}</p><hr><p>تجزیهٔ ${F('x^4−1')} مرحله‌ای <button class=b onclick="L.s=Math.min(2,(L.s||0)+1);lab(2,0)">مرحلهٔ بعد</button> <button class=b onclick="L.s=0;lab(2,0)">از اول</button></p><p class=m dir=ltr>${['x⁴−1','(x²−1)(x²+1)','(x−1)(x+1)(x²+1)'].slice(0,s+1).join(' = ')}</p>${s==2?'<p class=good>بررسی با ضرب: x=۳ ⟹ ۸۰ = ۲×۴×۱۰ ✓</p>':''}`}],
+ ['کشیدن عامل مشترک (سؤال ۱۶)',()=>`<p class=m dir=ltr>12x²y³ − 18x³y² = 6x²y²(2y − 3x)</p><p>ب.م.م ضرایب: ۶ · کوچک‌ترین توان x: ۲ · کوچک‌ترین توان y: ۲. بررسی با ضرب دوباره: ⟦6x²y²·2y = 12x²y³⟧ و ⟦6x²y²·3x = 18x³y²⟧ ✓`.replace(/⟦(.+?)⟧/g,'<bdi class=m dir=ltr>$1</bdi>')]],
+[['ترازوی معادله (سؤال ۲۳ تا ۳۰)',()=>{const e=L.e||(L.e={a:4,b:-2,c:2,d:10,o:[4,-2,2,10]}),sgn=(v,t)=>(v==0?'':(v==1?'':v==-1?'−':v)+t),side=(a,b)=>(a?sgn(a,'x'):'')+(b||!a?(a&&b>0?'+':'')+b:'');
+ const sol=e.c==0&&e.b==0&&e.a!=0?e.d/e.a:null;
+ return `<div class=row><button class=b onclick="pre(4,-2,2,10)">سؤال ۲۹ (اصلاح‌شده)</button><button class=b onclick="pre(-4,-9,0,5)">سؤال ۲۳ (پس از بازکردن پرانتز)</button><button class=b onclick="pre(3,-5,0,7)">سؤال ۲۸ (a=3)</button></div><div class=pan><div class=m dir=ltr>${F(side(e.a,e.b))}</div><div class=m>=</div><div class=m dir=ltr>${F(side(e.c,e.d))}</div></div><div class=beam></div><p>تعادل حفظ می‌شود چون هر عمل روی هر دو طرف انجام می‌شود.</p><div class=row><select id=op><option value=a>جمع کردن عدد</option><option value=m>ضرب در</option><option value=d>تقسیم بر</option><option value=x>جمع کردن k·x</option></select><input id=k type=number value=2 style="width:70px"><button class="b p" onclick="bal()">اعمال بر هر دو طرف</button><button class=b onclick="L.e=null;lab(3,0)">از اول</button></div>${sol!=null?`<p class=good>${F('x = '+sol)} — بررسی: جایگذاری در معادلهٔ اصلی ⟹ ${F(e.o[0]*sol+e.o[1])} = ${F(e.o[2]*sol+e.o[3])} ${e.o[0]*sol+e.o[1]==e.o[2]*sol+e.o[3]?'✓':'✗'}</p>`:''}`}]]];
+function lab(i,j){$('#lab').innerHTML=LABS[i][j][1]().replace(/⟦(.+?)⟧/g,'<bdi class=m dir=ltr>$1</bdi>')}
+function pre(a,b,c,d){L.e={a,b,c,d,o:[a,b,c,d]};lab(3,0)}
+function bal(){const e=L.e,k=+$('#k').value,o=$('#op').value;if(o=='a'){e.b+=k;e.d+=k}else if(o=='x'){e.a+=k;e.c+=k}else if(k==0||o=='d'&&[e.a,e.b,e.c,e.d].some(v=>v%k)){return alert('این تقسیم جواب صحیح نمی‌دهد؛ عدد دیگری امتحان کنید.')}else{const f=o=='m'?k:1/k;['a','b','c','d'].forEach(t=>e[t]*=f)}lab(3,0)}
+function gp(){const g=$('#gf').value;let ok=1;for(let n=1;n<=8;n++)if(Math.abs(ev(g,{x:n})-n*(n+1)/2)>1e-9)ok=0;$('#gr').innerHTML=ok?'<p class=good>درست! برای همهٔ n از ۱ تا ۸ برقرار است. دلیل: دو ردیف مشابه یک مستطیل n×(n+1) می‌سازند و a_n نصف آن است.</p>':'<p class=bad>این رابطه برای همهٔ n برقرار نیست. جدول ۱، ۳، ۶، ۱۰، … را با حدس خود مقایسه کنید.</p>'}
+function gm(){const x=L.x??-1,v=+$('#gm').value;$('#gr').innerHTML=v==(3*x-2)**2?'<p class=good>درست حدس زدید!</p>':'<p class=bad>نه؛ مراحل را دوباره دنبال کنید.</p>'}
+// ---- detective
+const D=[["−3(2x − 5);= −6x − 15",1,["علامت منفی در جملهٔ دوم ضرب نشده (توزیع علامت)","جمع جمله‌های نامتشابه","اشتباه در توان"],"درست: ⟦−6x + 15⟧ چون ⟦(−3)(−5) = +15⟧. مشابه: ⟦−2(x − 4) = −2x + 8⟧"],
+["4x − 2 = 2x + 10;6x = 12;x = 2",1,["جمله 2x بدون تغییر علامت منتقل شده","ضرب نادرست دو طرف","تفسیر اشتباه مسئله"],"درست: ⟦4x − 2x = 10 + 2 ⟹ 2x = 12 ⟹ x = 6⟧. مشابه: ⟦5x+1 = 3x+9 ⟹ x = 4⟧"],
+["{x^2 + 3|x};= x + 3",1,["حذف جمله‌به‌جمله در کسر بدون تجزیه (فقط عامل مشترک ضربی حذف می‌شود)","اشتباه در توان‌ها","جمع جمله‌های نامتشابه"],"⟦{x²+3|x}⟧ ساده‌تر نمی‌شود. درست: ⟦{x²+x|x} = {x(x+1)|x} = x+1⟧"],
+["(x + 3)^2;= x^2 + 9",1,["حذف جملهٔ وسط ⟦2·x·3 = 6x⟧ (اشتباه در ضرب/توان)","جمع جمله‌های نامتشابه","انتقال بدون تغییر علامت"],"درست: ⟦(x+3)² = x²+6x+9⟧. مشابه: ⟦(x+2)² = x²+4x+4⟧"]];
+function detective(){L.dk=L.dk||{};$('#app').innerHTML=`<div class=card><h2>🕵️ کارآگاه خطاهای ریاضی</h2><p>در هر راه‌حل، مرحلهٔ اشتباه را پیدا کنید، دلیلش را انتخاب کنید و اصلاحش را ببینید.</p></div>`+D.map((d,i)=>{const st=d[0].split(';'),s=L.dk[i]||{};return `<div class=card><h3>پروندهٔ ${F(i+1)}</h3>${st.map((t,j)=>`<div><button class=b onclick="dk(${i},'s',${j})">${F(j+1)}</button> <span class=m dir=ltr>${F(t).replace(/⟦(.+?)⟧/g,'$1').replace(/\{([^|}]+)\|([^}]+)\}/g,'<span class=fr><i>$1</i><b>$2</b></span>').replace(/\^([۰-۹]+)/g,'<sup>$1</sup>')}</span></div>`).join('')}`+
+ (s.s==null?'<p>کدام مرحله اشتباه است؟</p>':s.s!=d[1]?'<p class=bad>این مرحله درست است؛ مرحلهٔ دیگری را امتحان کنید.</p>':`<p class=good>مرحله پیدا شد. دلیل اشتباه؟</p>`+d[2].map((r,j)=>`<div><button class=b onclick="dk(${i},'r',${j})">${r}</button></div>`).join('')+(s.r==null?'':s.r==0?`<p class=good>درست است. ${F(d[3]).replace(/⟦(.+?)⟧/g,'<bdi class=m dir=ltr>$1</bdi>').replace(/\^([۰-۹]+)/g,'<sup>$1</sup>')}</p>`:'<p class=bad>این دلیل درست نیست؛ دوباره فکر کنید.</p>'))+`</div>`}).join('')}
+function dk(i,t,v){const s=L.dk[i]||(L.dk[i]={});s[t]=v;detective()}
+render();
+</script></body></html>
